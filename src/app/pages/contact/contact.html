@@ -1,0 +1,45 @@
+<section id="contact" class="contact">
+  <header class="header">
+    <h2 class="title">{{ L('title') }}</h2>
+    <p class="subtitle">{{ L('subtitle') }}</p>
+  </header>
+
+  <div class="actions">
+    <button class="btn ghost" (click)="openEmail()">{{ L('emailMe') }}</button>
+    <span class="sep">{{ L('or') }}</span>
+    <button class="btn outline" (click)="openWhats()">{{ L('whatsappMe') }}</button>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form card" novalidate>
+    <div class="field">
+      <label for="name">{{ L('name') }}</label>
+      <input id="name" type="text" formControlName="name" [placeholder]="P('name')" />
+      <small class="err" *ngIf="hasError('name','required')">{{ E('name') }}</small>
+      <small class="err" *ngIf="form.get('name')?.hasError('minlength') && form.get('name')?.touched">{{ E('name') }}</small>
+    </div>
+
+    <div class="field">
+      <label for="email">{{ L('email') }}</label>
+      <input id="email" type="email" formControlName="email" [placeholder]="P('email')" />
+      <small class="err" *ngIf="hasError('email','required') || hasError('email','email')">{{ E('email') }}</small>
+    </div>
+
+    <div class="field">
+      <label for="subject">{{ L('subject') }}</label>
+      <input id="subject" type="text" formControlName="subject" [placeholder]="P('subject')" />
+    </div>
+
+    <div class="field">
+      <label for="message">{{ L('message') }}</label>
+      <textarea id="message" rows="6" formControlName="message" [placeholder]="P('message')"></textarea>
+      <small class="err" *ngIf="hasError('message','required') || hasError('message','minlength')">{{ E('message') }}</small>
+    </div>
+
+    <button class="btn primary" type="submit" [disabled]="sending() || form.invalid">
+      <span *ngIf="!sending()">{{ L('send') }}</span>
+      <span *ngIf="sending()">...</span>
+    </button>
+
+    <p class="ok" *ngIf="sent()">{{ L('success') }}</p>
+  </form>
+</section>

@@ -1,0 +1,35 @@
+/* You can add global styles to this file, and also import other style files */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+:root {
+  /* Azul principal */
+  --blue-50:  #f0f9ff;
+  --blue-100: #e0f2fe;
+  --blue-200: #bae6fd;
+  --blue-300: #7dd3fc;
+  --blue-400: #38bdf8;
+  --blue-500: #0ea5e9;
+  --blue-600: #0284c7;
+  --blue-700: #0369a1;
+  --blue-800: #075985;
+  --blue-900: #0c4a6e;
+
+  --accent: var(--blue-500);
+  --accent-hover: var(--blue-600);
+  --accent-light: var(--blue-100);
+  --accent-dark: var(--blue-800);
+}
+
+
+body {
+  height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+}

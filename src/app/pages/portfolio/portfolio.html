@@ -1,0 +1,48 @@
+<section id="portfolio" class="timeline">
+
+  <!-- ===== HABILIDADES (com animação) ===== -->
+  <div class="skills">
+    <h3 class="skills__title">
+      {{ lang.inglesAtivo() ? 'Skills' : 'Habilidades' }}
+    </h3>
+
+    <div class="skills__grid">
+      <div class="skill" #skillEl *ngFor="let s of skills; let i = index">
+        <div class="skill__head">
+          <span class="skill__label">{{ s.label }}</span>
+          <span class="skill__val">{{ s.level }}%</span>
+        </div>
+        <div class="bar">
+          <span [style.width.%]="s.animated ? s.level : 0"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TIMELINE ===== -->
+  <div class="timeline__line" aria-hidden="true"></div>
+
+  <article
+    #tlEl
+    *ngFor="let it of items; let i = index; trackBy: trackByIndex"
+    [ngClass]="itemClasses(it, i)"
+    [class.in]="it.animated"
+    [style.--i]="i"
+  >
+    <div class="dot" aria-hidden="true"></div>
+
+    <div class="card" tabindex="0">
+      <header class="head">
+        <span class="year">{{ it.year }}</span>
+        <span class="type" [attr.data-type]="it.type">
+          {{ it.type === 'experience' ? (lang.inglesAtivo() ? 'Experience' : 'Experiência')
+                                      : it.type === 'education'  ? (lang.inglesAtivo() ? 'Education'  : 'Formação')
+                                      : (lang.inglesAtivo() ? 'Milestone' : 'Marco') }}
+        </span>
+      </header>
+
+      <h3 class="title">{{ tTitle(it) }}</h3>
+      <p class="desc">{{ tDesc(it) }}</p>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,73 @@
+<header>
+  <div class="nav">
+    <button
+      class="hamburger"
+      type="button"
+      aria-label="Menu"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-nav"
+      (click)="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-nav" class="nav__links" [class.open]="menuOpen()" (click)="onNavClick($event)">
+      <a (click)="home()" class="nav__link" fragment="home">Home</a>
+      <a (click)="about()" class="nav__link" fragment="about">About</a>
+      <a (click)="projects()" class="nav__link" fragment="projects">Projects</a>
+      <a (click)="portfolio()" class="nav__link" fragment="portfolio">Portfólio</a>
+      <a (click)="contact()" class="nav__link" fragment="contact">Contact</a>
+
+      <div class="lang">
+  <button
+    type="button"
+    class="flag"
+    [class.active]="!lang.inglesAtivo()"
+    (click)="setLang('pt')"
+    aria-label="Português (Brasil)"
+    title="Português (Brasil)">
+    <svg viewBox="0 0 36 24" class="flag__svg" aria-hidden="true">
+      <rect width="36" height="24" fill="#009b3a"/>
+      <polygon points="18,2 33,12 18,22 3,12" fill="#ffdf00"/>
+      <circle cx="18" cy="12" r="5.5" fill="#002776"/>
+    </svg>
+  </button>
+
+  <button
+    type="button"
+    class="flag"
+    [class.active]="lang.inglesAtivo()"
+    (click)="setLang('en')"
+    aria-label="English (US)"
+    title="English (US)">
+    <svg viewBox="0 0 36 24" class="flag__svg" aria-hidden="true">
+      <clipPath id="us">
+        <rect width="36" height="24" rx="3" ry="3"></rect>
+      </clipPath>
+      <g clip-path="url(#us)">
+        <rect width="36" height="24" fill="#b22234"/>
+        <g fill="#fff">
+          <rect y="3" width="36" height="3"/>
+          <rect y="9" width="36" height="3"/>
+          <rect y="15" width="36" height="3"/>
+          <rect y="21" width="36" height="3"/>
+        </g>
+        <rect width="16" height="14" fill="#3c3b6e"/>
+      </g>
+    </svg>
+  </button>
+</div>
+
+    </nav>
+  </div>
+
+  <div class="overlay" *ngIf="menuOpen()" (click)="closeMenu()"></div>
+</header>
+
+
+<main>
+  <app-home id="home"></app-home>
+  <app-about id="about"></app-about>
+  <app-projects id="projects"></app-projects>
+  <app-portfolio id="portfolio"></app-portfolio>
+  <app-contact id="contact"></app-contact>
+</main>

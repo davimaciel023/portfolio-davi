@@ -1,0 +1,41 @@
+<section class="toolbar card">
+  <input
+    class="input"
+    type="search"
+    [placeholder]="buscar()"
+    [ngModel]="query()"
+    (ngModelChange)="query.set($event)" />
+
+  <select class="select" [ngModel]="selectedTag()" (ngModelChange)="selectedTag.set($event)">
+    <option value="">{{ todas_tags() }}</option>
+    <option *ngFor="let t of tags" [value]="t">{{ t }}</option>
+  </select>
+
+  <select class="select" [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)">
+    <option value="year">{{ recentes() }}</option>
+    <option value="title">{{ az() }}</option>
+  </select>
+</section>
+
+<p class="intro">{{ paragrafo() }}</p>
+
+<section class="grid">
+  <article
+    #cardEl
+    class="project-card"
+    *ngFor="let p of filtered(); let i = index"
+    [class.in]="p.animated"
+    [style.--i]="i">
+    <div class="media">
+      <img *ngIf="p.cover" [src]="p.cover" [alt]="getTitle(p)" loading="lazy" />
+      <span *ngIf="!p.cover" class="ph">16:9</span>
+    </div>
+    <div class="pad">
+      <div class="title">{{ getTitle(p) }}</div>
+      <p class="desc">{{ getDesc(p) }}</p>
+      <div class="tags">
+        <span class="badge" *ngFor="let t of p.tags">{{ t }}</span>
+      </div>
+    </div>
+  </article>
+</section>

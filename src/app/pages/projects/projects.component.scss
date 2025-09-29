@@ -1,0 +1,127 @@
+:host {
+  display: block;
+  background: #000;
+  color: #fff;
+  min-height: 100vh;
+  padding: clamp(16px, 4vw, 32px);
+  text-align: center;
+}
+
+/* Toolbar centralizada e responsiva */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin: 0 auto 1.5rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 1100px;
+}
+
+.input,
+.select {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  width: min(260px, 100%);
+  text-align: center;
+}
+
+.card {
+  box-shadow: 0 14px 32px rgba(0,0,0,.35);
+}
+
+/* Intro central */
+.intro {
+  color: #ddd;
+  margin: 0 auto 1.5rem;
+  max-width: 70ch;
+  font-size: 1rem;
+}
+
+/* Grid centralizada e fluida */
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;           /* centra cada card */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Card */
+.project-card {
+  width: 100%;
+  max-width: 380px;                /* limita a largura p/ centralizar bonito */
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: left;
+  padding-bottom: .75rem;
+  transform: translateY(12px);
+  opacity: 0;
+  filter: saturate(.9) brightness(.95);
+  transition:
+    opacity .45s ease,
+    transform .45s ease,
+    filter .45s ease,
+    box-shadow .2s ease;
+  transition-delay: calc(var(--i, 0) * 60ms); /* leve cascade */
+}
+
+.project-card.in {
+  opacity: 1;
+  transform: translateY(0);
+  filter: none;
+}
+
+.project-card:hover{
+  box-shadow: 0 18px 40px rgba(0,0,0,.5);
+}
+
+/* Mídia 16:9 */
+.media {
+  aspect-ratio: 16/9;
+  background: #222;
+  display: grid;
+  place-items: center;
+}
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ph {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+/* Conteúdo */
+.pad { padding: 0.9rem 1rem 0; }
+.title { font-weight: 700; margin-bottom: 0.35rem; }
+.desc  { font-size: 0.95rem; margin-bottom: 0.6rem; color: #ddd; }
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.badge {
+  background: #000;
+  border: 1px solid #444;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  color: #fff;
+}
+
+/* Pequenos ajustes responsivos */
+@media (max-width: 540px){
+  .title { font-size: 1rem; }
+  .desc  { font-size: .95rem; }
+}

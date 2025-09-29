@@ -1,0 +1,32 @@
+<main class="hero" id="home">
+  <div class="text">
+    <h1>
+      <span class="nome">DAVI</span>
+      <span class="sobrenome">MACIEL</span>
+    </h1>
+
+    <p class="sub">{{ paragrafo() }}</p>
+
+    <div class="btns">
+      <button class="btn" (click)="goTo('projects')">
+        {{ projects() }}
+      </button>
+      <button class="btn" (click)="goTo('portfolio')">
+        {{ btn_portfolio() }}
+      </button>
+    </div>
+
+  </div>
+
+  <nav class="redes-sociais" aria-label="Minhas redes sociais">
+    <a href="https://www.instagram.com/davimacieloficial/" target="_blank" rel="noopener" aria-label="Instagram">
+      <img src="assets/logo/instagram.png" alt="" class="logo" />
+    </a>
+    <a href="https://github.com/davimaciel023" target="_blank" rel="noopener" aria-label="GitHub">
+      <img src="assets/logo/logotipo-do-github.png" alt="" class="logo" />
+    </a>
+    <a href="https://www.linkedin.com/in/davimaciel023/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <img src="assets/logo/linkedin.png" alt="" class="logo" />
+    </a>
+  </nav>
+</main>

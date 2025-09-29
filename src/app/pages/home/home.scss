@@ -1,0 +1,129 @@
+:host { display:block; }
+.hero{
+  min-height: 110vh;
+  width: 100%;
+  padding: 2rem 12rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  color: #fff;
+  text-align: left;
+  background-image: url('/assets/img/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  scroll-margin-top: 72px;
+}
+
+.text {
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  max-width: 880px;
+
+  h1 {
+    margin: 0 0 8px;
+    line-height: .9;
+    letter-spacing: .4px;
+
+    .nome {
+      display: block;
+      font-weight: 300;
+      font-size: 2.5rem;
+    }
+    .sobrenome {
+      display: block;
+      font-weight: 900;
+      margin-top: -6px;
+      font-size: 3.5rem;
+    }
+  }
+
+  .sub {
+    margin: 10px 0 18px;
+    max-width: 60ch;
+    color: #d7dbe0;
+    font-size: 1.5rem;
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+
+  .btns {
+    display: flex;
+    gap: 15px;
+    padding-top: 3rem;
+
+    .btn {
+      padding: 5px 20px;
+      font-size: 1rem;
+      color: white;
+      background-color: transparent;
+      border: 2px solid white;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.3s ease, color .2s ease, transform .15s ease;
+
+      &:hover { background-color: white; color: black; }
+      &:active { transform: translateY(1px); }
+    }
+  }
+}
+
+.redes-sociais{
+  display: flex;
+  gap: 20px;
+  margin-top: 4rem;
+
+  .logo{
+    width: 30px; height: 30px;
+    filter: invert(1);
+    transition: filter 0.3s ease, transform .15s ease;
+  }
+  a:hover .logo{
+    filter: invert(0.6) sepia(1) saturate(5) hue-rotate(175deg);
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 1400px){
+  .hero { padding: 0 8rem; }
+}
+
+@media (max-width: 1100px){
+  .hero { padding: 0 6rem; }
+  .text .sub { font-size: 1.3rem; }
+}
+
+@media (max-width: 900px){
+  .hero {
+    padding: 0 2rem;
+    text-align: center;
+    background-position: 50% 30%;
+  }
+  .text { margin-inline: auto; }
+  .btns { justify-content: center; padding-top: 2rem; }
+  .redes-sociais { justify-content: center; margin-top: 2.2rem; }
+}
+
+@media (max-width: 720px){
+  .text h1 .nome      { font-size: 2rem; }
+  .text h1 .sobrenome { font-size: 2.8rem; }
+  .text .sub          { font-size: 1.05rem; }
+  .hero { background-position: 50% 22%; }
+  .redes-sociais .logo { width: 26px; height: 26px; }
+}
+
+@media (max-width: 420px){
+  .text h1 .nome      { font-size: 1.8rem; }
+  .text h1 .sobrenome { font-size: 2.4rem; }
+  .text .sub          { font-size: .98rem; }
+  .btns .btn          { padding: .55rem .9rem; font-size: .95rem; }
+  .hero { background-position: 50% 18%; }
+}
+
+:focus-visible{ outline:2px solid #0ea5e9; outline-offset:3px; }
